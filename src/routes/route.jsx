@@ -1,7 +1,7 @@
 import {Routes, Route} from "react-router-dom"
 import PageConnexion from "../components/connexions/PageConnexion"
 import PageInscription from "../components/inscriptions/PageInscription"
-import Dashbord from "../components/dashbord/Dashbord"
+import UserTache from "../components/userTache/UserTask"
 
 
 export default function AppRoute() {
@@ -9,7 +9,7 @@ export default function AppRoute() {
     <Routes>
       <Route path="/" element={<PageConnexion/>}></Route>
       <Route path="/inscription" element={<PageInscription/>}></Route>
-      <Route path="/dashbord" element={<Dashbord/>}></Route>
+      <Route path="/userTache" element={<UserTache/>}></Route>
     </Routes>
   )
 }

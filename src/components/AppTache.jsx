@@ -1,13 +1,18 @@
 import AppRoute from "../routes/route";
-import PageConnexion from "./connexions/PageConnexion";
 import MyAuthProvider from "./contexts/auth/AuthContext";
+import MyCreateUserProvider from "./contexts/users/UserCreateContext";
+import MyUserTaskProvider from "./contexts/userTasks/UserTaskContext";
 
 export default function AppTache() {
   return (
     <div>
-       <MyAuthProvider>
-         <AppRoute></AppRoute>
-       </MyAuthProvider>
+      <MyAuthProvider>
+        <MyUserTaskProvider>
+          <MyCreateUserProvider>
+            <AppRoute></AppRoute>
+          </MyCreateUserProvider>
+        </MyUserTaskProvider>
+      </MyAuthProvider>
     </div>
-  )
+  );
 }

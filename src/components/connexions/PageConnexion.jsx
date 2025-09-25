@@ -1,12 +1,25 @@
-import { ListTodo } from "lucide-react";
+import { ListTodo, Eye, EyeOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import useAuth from "../contexts/auth/useAuth";
 
 export default function PageConnexion() {
-   const {seConnecter,setEmail, email,password,setPassword, isLoading, error}= useAuth()
+  const {
+    seConnecter,
+    setEmail,
+    email,
+    password,
+    setPassword,
+    isLoading,
+    error,
+    toggleShowPassword,
+    showPassword
+  } = useAuth();
+
+
+  
 
   return (
-       <div>
+    <div>
       <div className="relative w-screen h-screen font-sans">
         <img
           src="../../../public/fondApp.jpg"
@@ -39,22 +52,28 @@ export default function PageConnexion() {
 
             <label className="flex justify-between items-center mb-4 text-sm opacity-80">
               Mot de passe
-              <a
-                href="#"
-                className="text-sm text-white underline opacity-80 hover:opacity-100 transition"
-              >
-                Mot de passe oublié?
-              </a>
+              
             </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-transparent border-b border-gray-700 focus:border-black outline-none py-3 mb-6 placeholder-gray-600"
-              placeholder="Mot de passe"
-              required
-              minLength={6}
-            />
+
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full bg-transparent border-b border-gray-700 focus:border-black outline-none py-3 mb-6 placeholder-gray-600 pr-10"
+                placeholder="Mot de passe"
+                required
+                minLength={6}
+              />
+              <button
+                type="button"
+                onClick={toggleShowPassword}
+                className="absolute right-0 top-6 transform -translate-y-1/2 pr-3 text-gray-600 hover:text-black focus:outline-none"
+                aria-label={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+              >
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
 
             <div className="flex items-center mb-6">
               <Link
@@ -63,21 +82,27 @@ export default function PageConnexion() {
               >
                 S'inscrire?
               </Link>
+
+              <a
+                href="#"
+                className="text-sm text-white underline opacity-80 hover:opacity-100 transition ml-[8rem] mt-1"
+              >
+                Mot de passe oublié?
+              </a>
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-black bg-opacity-70 text-[#A52A2A] hover:bg-opacity-90 transition rounded-full py-3 font-semibold"
+              className="w-full bg-black bg-opacity-70 text-white hover:bg-opacity-90 transition rounded-full py-3 font-semibold"
             >
-              {isLoading ? 'Connexion...' : 'Se Connecter'}
+              {isLoading ? "Connexion..." : "Se Connecter"}
             </button>
 
-            {error && <p style={{ color: 'red' }}>{error}</p>}
+            {error && <p style={{ color: "red" }}>{error}</p>}
           </form>
         </div>
       </div>
-       </div>
-   
+    </div>
   );
 }

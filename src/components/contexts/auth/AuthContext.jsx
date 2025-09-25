@@ -1,14 +1,22 @@
-import { useState } from "react";
-import { Context } from "../../../config/Context";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-export const AuthContext = Context;
+import { AuthContext } from "./useAuth";
+
+
 
 export default function MyAuthProvider({ children }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const [user, setUser]=useState(null);
   const navigate = useNavigate();
+
+  const [showPassword, setShowPassword] = useState(false);
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
 
   const seConnecter = async (e) => {
     e.preventDefault();
@@ -23,21 +31,40 @@ export default function MyAuthProvider({ children }) {
       });
 
       const data = await response.json();
-
+      
       if (!response.ok) {
         setError(data.message || "Erreur de connexion");
       } else {
         localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
         // Correction de la faute de frappe dans la route
-        navigate("/dashbord");
+        navigate("/userTache");
       }
     } catch (err) {
       setError("Erreur réseau");
       console.error(err);
     }
-
+    
     setIsLoading(false);
   };
+
+
+  useEffect(() => {
+  const userConnect = localStorage.getItem("user");
+  if (userConnect) {
+    setUser(JSON.parse(userConnect));
+  }
+}, []);
+
+const deconnecter = () => {
+  localStorage.removeItem("token");  
+  localStorage.removeItem("user"); 
+  setUser(null);                     
+  navigate("/");               
+};
+
+
+
   return (
     <AuthContext.Provider
       value={{
@@ -47,7 +74,11 @@ export default function MyAuthProvider({ children }) {
         setPassword,
         error,
         isLoading,
-        seConnecter
+        seConnecter,
+        user,
+        toggleShowPassword,
+        showPassword,
+        deconnecter
       }}
     >
       {children}

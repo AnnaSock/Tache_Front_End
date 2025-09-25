@@ -1,87 +1,88 @@
+import { UserPlus, ArrowRight } from "lucide-react";
+import useUserCreate from "../contexts/users/useUserCreate";
+import Upload from "./Upload";
+import DynamicChamp from "./DynamicChamp";
 
 export default function PageInscription() {
+  const {
+    user,
+    error,
+    handleSubmit,
+    formData,
+    champs1,
+    champs2,
+    champs3,
+    champs4,
+  } = useUserCreate();
+
   return (
-       <div className="relative w-screen h-screen inset-0 bg-[#AECCD6] flex items-center justify-center">
-      {/* Dégradé noir par-dessus transparent */}
+    <div className="relative w-screen h-screen inset-0 bg-[#AECCD6] flex items-center justify-center">
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent pointer-events-none"></div>
 
-      {/* Formulaire centré par-dessus */}
-      <form className="relative z-10 bg-gray-300 bg-opacity-90 rounded p-10 w-full max-w-md text-gray-700 shadow-md">
-        <div className="flex items-center mb-6 gap-2">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6 text-red-600"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h.01M15 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+      <form
+        className="relative z-10 bg-gray-300 bg-opacity-90 rounded p-10 w-full max-w-md text-gray-700 shadow-md"
+        onSubmit={handleSubmit}
+      >
+        <div className="flex items-center justify-center mb-6 gap-2">
+          <UserPlus size={24} color="#A52A2A" />
           <h1 className="text-xl font-bold text-black">To Do LIST</h1>
         </div>
 
-        <h2 className="text-lg font-semibold mb-6">Créer un compte</h2>
+        <div className="flex items-center gap-3 mb-6">
+          <ArrowRight size={24} color="currentColor" />
+          <h2 className="text-lg font-semibold ">Créer un compte</h2>
+        </div>
 
-        {/* Inputs alignés deux par deux */}
+        {/* --- Nom & Prénom --- */}
+        <div className="flex gap-6 mb-5 mt-3">
+          <DynamicChamp champs={champs1}></DynamicChamp>
+        </div>
+
+        {/* --- Email & Adresse --- */}
         <div className="flex gap-6 mb-5">
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Nom</label>
-            <input type="text" placeholder="Nom" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-          </div>
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Prénom</label>
-            <input type="text" placeholder="Prénom" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-          </div>
+          <DynamicChamp champs={champs2}></DynamicChamp>
         </div>
 
+        {/* --- Password & Login --- */}
         <div className="flex gap-6 mb-5">
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Email</label>
-            <input type="email" placeholder="Email" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-          </div>
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Adresse</label>
-            <input type="text" placeholder="Adresse" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-          </div>
+          <DynamicChamp champs={champs3}></DynamicChamp>
         </div>
 
+        {/* --- Téléphone & Genre --- */}
         <div className="flex gap-6 mb-5">
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Photo (URL)</label>
-            <input type="url" placeholder="https://example.com/photos/awa.jpg" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-          </div>
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Login</label>
-            <input type="text" placeholder="Login" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-          </div>
+          <DynamicChamp champs={champs4}></DynamicChamp>
         </div>
 
-        <div className="flex gap-6 mb-5">
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Téléphone</label>
-            <input type="tel" placeholder="Téléphone" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-          </div>
-          <div className="flex-1">
-            <label className="block text-sm mb-1">Genre</label>
-            <select className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" defaultValue="">
-              <option value="" disabled>Sélectionnez</option>
-              <option value="Femme">Femme</option>
-              <option value="Homme">Homme</option>
-              <option value="Autre">Autre</option>
-            </select>
-          </div>
+        <div>
+          <Upload></Upload>
         </div>
 
-        <div className="mb-6">
-          <label className="block text-sm mb-1">Mot de passe</label>
-          <input type="password" placeholder="Mot de passe" className="w-full border-b border-gray-500 py-1 bg-transparent focus:border-black outline-none" />
-        </div>
+        {/* --- Messages --- */}
+        {error && (
+          <p className="mb-4 text-red-600 font-semibold text-center">{error}</p>
+        )}
+        {user && (
+          <p className="mb-4 text-green-600 font-semibold text-center">
+            Utilisateur créé avec succès !
+          </p>
+        )}
 
-        <button className="w-full bg-black rounded-full py-3 text-red-600 font-semibold hover:bg-gray-900 transition">
+        {/* --- Submit --- */}
+        <button
+          type="submit"
+          className="w-full bg-black rounded-full py-3 text-white font-semibold hover:bg-gray-900 transition"
+          disabled={
+            !formData.nom ||
+            !formData.prenom ||
+            !formData.email ||
+            !formData.password ||
+            !formData.login ||
+            !formData.genre
+          }
+        >
           S'inscrire
         </button>
       </form>
     </div>
-  )
+  );
 }
